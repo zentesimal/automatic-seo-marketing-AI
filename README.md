@@ -183,4 +183,4 @@ The hooks in this repo, and how to turn each off:
 
 ## License
 
-MIT for code and docs (see [LICENSE](LICENSE)). The Zentesimal name and logo are trademarks and aren't covered by the MIT licence. Sanity is a trademark of Sanity AS, OtterlyAI of its owner, and OpenAI of OpenAI; this project isn't affiliated with any of them.
+MIT for code and docs (see [LICENSE](LICENSE)). The Zentesimal name and logo are trademarks and aren't covered by the MIT licence. Sanity, Google, Search Console, Gemini, Claude, Perplexity, OtterlyAI and OpenAI are trademarks of their owners (see [THIRD_PARTY](THIRD_PARTY.md)); this project isn't affiliated with any of them.
