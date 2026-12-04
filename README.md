@@ -107,7 +107,7 @@ Setup asks about each of these; you can add any of them later by asking for it.
 ### Where posts go
 
 - **Markdown** (default): nothing to connect. Point `blog.markdown_folder` at the folder your site builds its blog from. "Published" means `draft: false` in the front matter, committed locally; the post goes live when your site builds and deploys (the flow never pushes). Setup reads your existing posts and keeps their front matter key names (`description`, `date`, …).
-- **Sanity**: connect the Sanity MCP (`claude mcp add Sanity -t http https://mcp.sanity.io --scope user`, or `npx sanity@latest mcp configure`) and sign in. Setup reads your project, dataset and blog post type and proposes `cms.field_map`: which of your fields holds each part of a post. A field your schema doesn't have is skipped and named, never invented. No blog schema yet? [`templates/sanity/`](templates/sanity/) has a starter one. At least one author document must exist.
+- **Sanity**: connect the Sanity MCP (`claude mcp add Sanity -t http https://mcp.sanity.io --scope user`, or `npx sanity@latest mcp configure`) and sign in. Setup reads your project, dataset and blog post type and proposes `cms.field_map`: which of your fields holds each part of a post. A field your schema doesn't have is skipped and named, never invented. No blog schema yet? [`templates/sanity/`](templates/sanity/) has a starter one. Or create a new site with [launch-site-skill](https://github.com/zentesimal/launch-site-skill): the site it makes for you comes with its own Sanity Studio that already has this schema. At least one author document must exist.
 
 ### SEO data
 
@@ -180,6 +180,7 @@ The hooks in this repo, and how to turn each off:
 
 - [self-updating-help-center-skill](https://github.com/zentesimal/self-updating-help-center-skill): plan, write and keep a help center up to date from your support tickets.
 - [faceless-youtube-video-creator-skill](https://github.com/zentesimal/faceless-youtube-video-creator-skill): whole faceless YouTube videos, made locally.
+- [launch-site-skill](https://github.com/zentesimal/launch-site-skill): no site yet? It makes you a Next.js landing page with a blog and help center in your own Sanity project, live on your Vercel account, using the same schema this blog publishes into.
 
 ## License
 
