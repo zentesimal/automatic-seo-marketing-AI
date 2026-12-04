@@ -1,0 +1,46 @@
+flowchart TB
+  classDef input fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef warn fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+  classDef ref fill:#f3f4f6,stroke:#6b7280,color:#374151
+
+  P["<b>INPUT</b> · the post<br/>article.md + fields.json + images, all local"]
+  R1["Rubric · references/content-standards.md<br/>14 content standards"]
+  R2["Rubric · references/ai-readiness.md<br/>13 readiness categories + structured data"]
+  R3["Rubric · references/geo-checklist.md<br/>11 SEO and publish fields"]
+
+  subgraph SK["blog-review · one read, up to review.max_rounds rounds"]
+    direction TB
+    M{"Mode?"}
+    F1["Full · before images<br/>read once, score the three rubrics<br/>+ field check of every field that goes out<br/>missing fields: points out, rescaled to 100"]
+    F2["Merge the failures that are the same problem<br/>summary · FAQ · sources · tone · repetition · visuals"]
+    F3["One fix list, most points first<br/>exact replacement text · facts via fact-check"]
+    L1["Final · after images<br/>re-score only what changed since review.md"]
+    L2["Publish checks<br/>cover = OG · alts · no markers · every figure sourced"]
+    I1["Apply fixes: blocking always, then most points first<br/>re-check only the changed parts"]
+    I2{"Every score ≥ review.min_score<br/>and nothing blocking?"}
+    I3{"Rounds < review.max_rounds<br/>and last round gained enough?"}
+    M -- full --> F1 --> F2 --> F3 --> I1
+    M -- final --> L1 --> L2 --> I1
+    I1 --> I2
+    I2 -- no --> I3
+    I3 -- yes · next round --> I1
+  end
+
+  P --> SK
+  R1 -.-> SK
+  R2 -.-> SK
+  R3 -.-> SK
+
+  O["<b>OUTPUT</b> · ready<br/>review.md with scores and fixes applied<br/>leftover fixes → topic notes"]
+  H["<b>NOTICE TO THE HUMAN</b> · below minimum<br/>human in the loop: decides at text approval<br/>autopilot: waiting_input, not published"]
+  I2 -- yes --> O
+  I3 -- no · stop --> H
+
+  class P input
+  class R1,R2,R3 ref
+  class M,F1,F2,F3,L1,L2,I1,I2,I3 step
+  class H warn
+  class O out
+  style SK fill:#faf5ff,stroke:#c4b5fd

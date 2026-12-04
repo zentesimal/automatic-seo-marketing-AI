@@ -1,0 +1,44 @@
+flowchart TB
+  classDef input fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef drop fill:#f3f4f6,stroke:#6b7280,color:#374151
+
+  I["<b>INPUT</b> · content-flow/config.json<br/>product · icps<br/>(advanced: top_position_upside)"]
+  C1["<b>INPUT</b> · step 1a<br/>gaps-domain-date.csv<br/>Search Console"]
+  C3["<b>INPUT</b> · topics.csv<br/>known topics and their status<br/>(requests from 1c are already there)"]
+  C2["<b>INPUT</b> · step 1b<br/>competitors-domain-date.csv<br/>competitor keyword gap"]
+
+  subgraph SK["topic-filter-and-rank · free"]
+    direction TB
+    F{"Fits an ICP<br/>and the product?<br/>(same filter for both data sources)"}
+    D["discard<br/>kept in the CSV with the reason"]
+    R1["Rank Search Console topics<br/>monthly impressions × ICP weight × upside"]
+    R2["Rank competitor topics<br/>search volume × ICP weight"]
+    Q["Route each topic by its type and URL"]
+    R3["Match each candidate to a known topic<br/>known: refresh data, keep status<br/>new: add as pending or needs_update"]
+    R3 --> Q
+    F -- no --> D
+    F -- "yes, Search Console" --> R1 --> Q
+    F -- "yes, competitors" --> R2 --> Q
+  end
+
+  I --> SK
+  C1 --> F
+  C2 --> F
+  C3 --> R3
+
+  O["<b>OUTPUT</b> · topics.csv updated in place<br/>single source of truth · three lists never mixed<br/>requests · Search Console · competitors"]
+  SK --> O
+
+  O --> O1["<b>blog_new</b>"]
+  O --> O2["<b>blog_update</b>"]
+  O --> O3["<b>landing_new</b>"]
+  O --> O4["<b>landing_update</b>"]
+  O --> O5["<b>help_update</b>"]
+
+  class I,C1,C2,C3 input
+  class F,R1,R2,R3,Q step
+  class O,O1,O2,O3,O4,O5 out
+  class D drop
+  style SK fill:#faf5ff,stroke:#c4b5fd

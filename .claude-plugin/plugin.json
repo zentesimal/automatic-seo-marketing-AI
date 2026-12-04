@@ -1,0 +1,21 @@
+{
+  "name": "self-healing-autopilot-seo-blog",
+  "version": "0.1.0",
+  "description": "A blog that runs itself: finds what your buyers search for in Search Console and competitors, writes, fact-checks, reviews and illustrates posts, publishes to Sanity on your schedule, and keeps published posts up to date.",
+  "author": { "name": "Zentesimal", "url": "https://zentesimal.com" },
+  "homepage": "https://github.com/zentesimal/automatic-seo-marketing-AI",
+  "repository": "https://github.com/zentesimal/automatic-seo-marketing-AI",
+  "license": "MIT",
+  "keywords": [
+    "blog",
+    "seo",
+    "geo",
+    "ai-search",
+    "content-marketing",
+    "search-console",
+    "sanity",
+    "autopilot",
+    "claude-code",
+    "skill"
+  ]
+}

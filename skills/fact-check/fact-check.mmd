@@ -1,0 +1,46 @@
+flowchart TB
+  classDef input fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef tool fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-dasharray:5 3
+  classDef ask fill:#fce7f3,stroke:#be185d,color:#500724
+
+  I["<b>INPUT</b> · the facts a piece of content needs<br/>prices · capabilities · dates · claims"]
+  F["<b>INPUT</b> · content-flow/facts.csv<br/>canonical facts with source and date"]
+  W["<b>EXTERNAL</b> · primary sources<br/>pricing pages · trust centers · docs"]
+
+  subgraph SK["fact-check"]
+    direction TB
+    S1{"1 · Approved and current<br/>in facts.csv?"}
+    S2{"2 · External fact:<br/>on its primary source?"}
+    S3["3 · Ask the person once<br/>own facts and anything not found"]
+    S4{"4 · Person approves the own fact?<br/>locally, in the chat; never in a PR"}
+    S1 -- yes --> OK["Use it, with its source"]
+    S1 -- "no, pending or expired" --> S2
+    S2 -- found --> SAVE["Save in facts.csv as auto<br/>source + today, no approval"]
+    SAVE --> OK
+    S3 -- "own fact read on our site" --> PEND["Save as pending"]
+    PEND --> S4
+    S4 -- yes --> OK
+    S4 -- "no" --> NO["approved = no<br/>never used"]
+    S2 -- "not found, or own fact" --> S3
+    S3 --> SAVE2["Save the answer in facts.csv<br/>approved, never asked again"]
+    SAVE2 --> OK
+  end
+
+  I --> SK
+  F --> S1
+  W -. read .-> S2
+
+  U["<b>Unresolved</b><br/>person in the loop: topic → waiting_input<br/>autopilot: leave that part out, or wait<br/>never in a PR or a publish"]
+  S3 -. "no answer yet" .-> U
+  S4 -. "nobody in the session" .-> U
+
+  class I,F input
+  class W tool
+  class S1,S2 ask
+  class S3,S4 ask
+  class OK,SAVE,SAVE2 out
+  class PEND step
+  class U,NO step
+  style SK fill:#faf5ff,stroke:#c4b5fd

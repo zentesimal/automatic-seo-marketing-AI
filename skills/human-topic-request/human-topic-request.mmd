@@ -1,0 +1,46 @@
+flowchart TB
+  classDef input fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef tool fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-dasharray:5 3
+  classDef ask fill:#fce7f3,stroke:#be185d,color:#500724
+  classDef drop fill:#f3f4f6,stroke:#6b7280,color:#374151
+
+  H["<b>INPUT</b> · a person<br/>the topic, plus notes, links or data"]
+  I["<b>INPUT</b> · content-flow/config.json<br/>product · icps · budget.human_request_credits = 25"]
+  T["<b>EXTERNAL_TOOL · Manifold</b> (paid, ~11 to 14 credits)<br/>seo_get_keyword_metrics<br/>none if already measured<br/>optional: without it, demand not measured"]
+  W["<b>EXTERNAL · your site</b><br/>full sitemap.xml"]
+
+  subgraph SK["human-topic-request"]
+    direction TB
+    S2{"Fits an ICP<br/>and the product?"}
+    A{"Ask the person"}
+    X["Cancel<br/>nothing saved or spent"]
+    S3{"Ask the person:<br/>priority or queue?"}
+    S4["Is there a page on it?<br/>new post · landing · strengthen"]
+    S5["Measure the demand once (Manifold only)<br/>40 to 60 terms · primary term<br/>saved for the brief to reuse<br/>else marked not measured"]
+    S2 -- yes --> S3
+    S2 -- no --> A
+    A -- "1 · add it to the config" --> S3
+    A -- "2 · go ahead anyway" --> S3
+    A -- "3 · cancel" --> X
+    S3 --> S4 --> S5
+  end
+
+  H --> SK
+  I --> SK
+  T -. volumes .-> S5
+  W -. published URLs .-> S4
+
+  D["<b>OUTPUT</b> · content-flow/output/demand/<br/>the measurement, reused by the brief"]
+  S5 --> D
+  Q["<b>OUTPUT</b> · content-flow/topics.csv<br/>source human_request · status pending<br/>urgent first, then by request date"]
+  S5 --> Q
+
+  class H,I input
+  class T,W tool
+  class S4,S5 step
+  class S2,A,S3 ask
+  class Q,D out
+  class X drop
+  style SK fill:#faf5ff,stroke:#c4b5fd

@@ -1,0 +1,31 @@
+flowchart TB
+  classDef data fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef ext fill:#fef3c7,stroke:#b45309,color:#78350f
+
+  CFG["<b>config.json</b> · content_map<br/>clusters (rows) · stages (columns)"]
+  SM["Live sitemap · Sanity"]
+  SC["Search Console<br/>clicks · impressions · position per page"]
+  TOP["<b>topics.csv</b><br/>the queue, with demand"]
+
+  S1["<b>Inventory</b><br/>pages.csv: every live page<br/>in the site's main language"]
+  S2["<b>Assign</b><br/>one cluster and one stage<br/>per page and per topic<br/>(a person's choice is kept)"]
+  S3["<b>Cells</b><br/>strong · weak · queued<br/>unexplored · no demand<br/>demand and coverage"]
+  S4["<b>Changes and gaps</b><br/>vs last week · weakest cells<br/>one proposal each"]
+  ASK["Measure an unexplored cell?<br/>paid, once: the request and<br/>the brief reuse it"]
+  OUT["<b>map/&lt;week&gt;.json</b> + latest.json<br/>Map tab in Blog Desk<br/>line in the Monday summary"]
+
+  CFG --> S1
+  SM --> S1 --> S2
+  TOP --> S2
+  S2 --> S3
+  SC --> S3
+  S3 --> S4 --> OUT
+  S4 -.-> ASK
+
+  class CFG,TOP data
+  class SM,SC ext
+  class S1,S2,S3,S4 step
+  class OUT out
+  class ASK step

@@ -1,0 +1,33 @@
+{
+  "title": "How to cut where-is-my-order emails at a small online store",
+  "slug": "reduce-where-is-my-order-emails",
+  "language": "en",
+  "excerpt": "Four changes that remove most where-is-my-order emails at a small online store, in the order a team of two can make them, and how to measure each one.",
+  "seoTitle": "Cut Where-Is-My-Order Emails: 4 Fixes for Small Stores",
+  "seoDescription": "Where-is-my-order emails can fill a third of a small store's inbox. Four fixes, from the tracking link to proactive delay emails, and how to measure them.",
+  "quickSummary": [
+    "Customers write when they are unsure, not when the parcel is late.",
+    "A tracking link in the shipping email is the biggest, cheapest fix.",
+    "One update in the quiet days and an order status page answer the rest.",
+    "Measure the share of order-status emails, not the raw count."
+  ],
+  "faq": [
+    {
+      "question": "What is a WISMO email?",
+      "answer": "WISMO stands for where is my order: a customer asking about an order's status or delivery. At small online stores it is often the most common question."
+    },
+    {
+      "question": "Do I need software to reduce where-is-my-order emails?",
+      "answer": "No. The biggest fixes are a tracking link in the shipping email, one update before shipping and an order status page, all possible in most store platforms."
+    }
+  ],
+  "topics": [{ "_ref": "", "title": "Order questions" }],
+  "relatedArticles": [],
+  "author": { "_ref": "", "name": "Sam Rivera" },
+  "publishedAt": "2026-11-20",
+  "updatedAt": "",
+  "coverAlt": "A parcel moving from checkout to doorstep, with a tracking link at each step",
+  "ogAlt": "A parcel moving from checkout to doorstep, with a tracking link at each step",
+  "primaryKeyword": "where is my order emails",
+  "secondaryKeywords": ["wismo", "order status page", "proactive shipping updates"]
+}

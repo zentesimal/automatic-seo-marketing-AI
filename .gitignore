@@ -1,0 +1,11 @@
+# Tooling
+node_modules/
+.DS_Store
+
+# Your own files when you use the skills inside a clone of this repo: never committed
+.env
+.env.*
+!.env.example
+/content-flow/
+/blog/
+*.local.*

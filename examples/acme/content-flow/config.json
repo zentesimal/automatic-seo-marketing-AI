@@ -1,0 +1,16 @@
+{
+  "site": {
+    "domain": { "value": "acmedesk.example" },
+    "brand": { "value": "Acme Desk" }
+  },
+  "cms": {
+    "store": { "value": "markdown" }
+  },
+  "seo": {
+    "source": { "value": "gsc_csv" }
+  },
+  "automation": {
+    "autonomy": { "value": "checkpoints" },
+    "run_at": { "value": "09:00" }
+  }
+}

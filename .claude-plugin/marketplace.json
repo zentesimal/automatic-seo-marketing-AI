@@ -1,0 +1,12 @@
+{
+  "name": "self-healing-autopilot-seo-blog",
+  "description": "Claude Code skills that run a company blog on autopilot.",
+  "owner": { "name": "Zentesimal", "url": "https://zentesimal.com" },
+  "plugins": [
+    {
+      "name": "self-healing-autopilot-seo-blog",
+      "source": "./",
+      "description": "Find topics in Search Console and competitors, write, fact-check, review and illustrate posts, publish to Sanity on your schedule, and keep published posts up to date."
+    }
+  ]
+}

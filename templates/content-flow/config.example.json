@@ -1,0 +1,587 @@
+{
+  "site": {
+    "domain": {
+      "value": "acmedesk.example",
+      "description": "Website to analyze, as connected in Search Console (without https:// or www.). Leave empty if only one site is connected and it will be picked automatically."
+    },
+    "brand": {
+      "value": "Acme Desk",
+      "description": "Brand name. Queries that contain it are branded searches and are left out of the gap analysis. Leave empty to infer it from the domain."
+    },
+    "brand_variants": {
+      "value": [],
+      "description": "Other spellings and common typos of the brand that people search for (for example \"acmedesk\", \"acme help desk\"). Also left out. Leave empty to infer them from the data."
+    },
+    "ignore_terms": {
+      "value": [],
+      "description": "Names that look like the brand or show up by chance but are unrelated (other companies, typos that mean something else). Queries containing them are left out. The analysis lists doubtful names after each run so you can add them here."
+    },
+    "language": {
+      "value": "en",
+      "description": "Main language of the site. Only URLs in this language are analyzed; translated paths such as /es/ or /pl/ are skipped."
+    },
+    "market": {
+      "value": "United States",
+      "description": "Country whose search volumes are measured (Google and AI engines). Use the provider's location name, for example \"United States\" or \"Spain\"."
+    },
+    "output_dir": {
+      "value": "content-flow/output",
+      "description": "Folder where every step saves its results (CSV files and reports), relative to the project root."
+    },
+    "topics_file": {
+      "value": "content-flow/topics.csv",
+      "description": "The topic queue and single source of truth of the content flow: what will come out, what has come out and what needs an update. The steps add topics and topic-sync updates their status from the CMS, GitHub and the live site, so nobody edits it by hand."
+    },
+    "facts_file": {
+      "value": "content-flow/facts.csv",
+      "description": "The canonical facts: figures, prices, capabilities and claims that content may state, each with its source and the date it was checked. fact-check reads it first, adds what it verifies on the web, and saves every answer you give so you are never asked the same thing twice. Add your own key figures here to avoid questions."
+    },
+    "first_party_file": {
+      "value": "content-flow/first-party.csv",
+      "description": "Your own evidence for articles: figures, observations from real accounts, cases, methods and opinions that no other site has. The writing step uses the approved rows without asking you, and saves there every answer you give it, so it never asks twice. Facts about other companies and your product's prices and capabilities go in facts_file instead."
+    },
+    "locales": {
+      "value": ["en"],
+      "description": "Languages your site is published in. The content map counts the pages in site.language and skips the other locales."
+    }
+  },
+  "seo": {
+    "description": "Where the SEO data comes from. Everything works without a paid account: with \"none\" or \"gsc_csv\" the flow still writes, reviews and publishes, and marks briefs as \"demand not measured\".",
+    "source": {
+      "value": "none",
+      "description": "\"manifold\": Search Console, Bing, keyword and AI-search demand through the Manifold connector (Search Console reads and crawl requests are free; demand research and competitor gaps cost credits, always estimated first and capped by budget). \"gsc_csv\": a Search Console Performance export (Queries and Pages CSV files) in gsc_export_folder, free, no connector. \"none\": no SEO data; topics come from people (human-topic-request) and the content map, and briefs say demand was not measured."
+    },
+    "gsc_export_folder": {
+      "value": "content-flow/gsc-export",
+      "description": "With source \"gsc_csv\": the folder where you drop the Search Console export (Performance > Search results > Export > Download CSV, unzipped: Queries.csv and Pages.csv). The newest files are read; export again to refresh."
+    }
+  },
+  "product": {
+    "description": {
+      "value": "Acme Desk is a shared inbox and help desk for small online stores: email, chat and order lookups in one place, so a team of two can answer like a team of ten.",
+      "description": "What you sell, in one or two sentences. Used to judge whether a topic fits and where your product belongs in an article."
+    },
+    "angle": {
+      "value": "Small teams don't need more tools, they need fewer questions. Most tickets are about orders, and the order data should answer them before a person has to.",
+      "description": "Your point of view: the idea an article should land on when your product fits. Placed where it fits naturally, never forced."
+    },
+    "competitors": {
+      "value": [
+        {
+          "name": "Inboxly",
+          "domain": "inboxly.example"
+        },
+        {
+          "name": "Ticketfox",
+          "domain": "ticketfox.example"
+        },
+        {
+          "name": "HelpHive",
+          "domain": "helphive.example"
+        }
+      ],
+      "description": "Companies you compete with: name and website. Queries naming them are comparison or alternative searches. Competitor analysis takes them in this order, so put the closest ones first; very large sites in advanced.competitor_analysis.exclude_domains are skipped there because their keywords are mostly searches for their own brand."
+    },
+    "voice": {
+      "value": "Plain and friendly, like a support lead explaining something to a peer. Short sentences, concrete examples from real store questions, no jargon, no hype.",
+      "description": "How your content sounds. Applied to every title, heading and proposal the flow writes."
+    },
+    "product_terms": {
+      "value": ["Acme Desk", "shared inbox", "order lookup"],
+      "description": "Names of your product and features that public content may use."
+    },
+    "terms_to_avoid": {
+      "value": ["ticketing system", "omnichannel"],
+      "description": "Internal or old names that must never appear in public content, titles or headings."
+    },
+    "citable_customers": {
+      "value": [],
+      "description": "The only customers that content may name, and only with data they approved. Any other case is anonymized (\"a B2B SaaS with 40,000 accounts\"). Empty list: no customer is ever named."
+    }
+  },
+  "cms": {
+    "store": {
+      "value": "markdown",
+      "description": "Where finished posts go. \"markdown\" (default, no account): one Markdown file per post with front matter in blog.markdown_folder, inside this repository, for any static site or framework that reads Markdown; publishing sets draft: false. \"sanity\": a Sanity draft per post through the Sanity MCP, published from Studio, the panel or the run (provider, project_id, dataset and field_map below apply only to this store)."
+    },
+    "provider": {
+      "value": "sanity",
+      "description": "Which CMS holds the blog posts and help articles. Every step uses that CMS's connector to read drafts, upload posts and publish."
+    },
+    "project_id": {
+      "value": "your-project-id",
+      "description": "Project of your CMS where blog posts and help articles live. topic-sync reads it to see which topics have a draft or are published."
+    },
+    "dataset": {
+      "value": "production",
+      "description": "Dataset (or environment) of that project."
+    },
+    "blog_document_type": {
+      "value": "post",
+      "description": "Document type of blog posts in the CMS."
+    },
+    "help_document_type": {
+      "value": "helpArticle",
+      "description": "Document type of help center articles in the CMS."
+    },
+    "editor_url": {
+      "value": "https://your-studio.sanity.studio",
+      "description": "Address of your CMS editor, linked in every summary and in the panel so you can open a draft to review or publish it there."
+    },
+    "field_map": {
+      "value": {
+        "title": "title",
+        "slug": "slug",
+        "language": "language",
+        "excerpt": "excerpt",
+        "seoTitle": "seoTitle",
+        "seoDescription": "seoDescription",
+        "quickSummary": "quickSummary",
+        "faq": "faq",
+        "topics": "topics",
+        "relatedArticles": "relatedArticles",
+        "author": "author",
+        "publishedAt": "publishedAt",
+        "updatedAt": "updatedAt",
+        "coverImage": "coverImage",
+        "ogImage": "ogImage",
+        "body": "body"
+      },
+      "description": "Which field of your schema holds each part of a post. Left: the flow's name; right: your name for it. With Sanity, a field of the post type, or a dotted path for a field inside an object (for example seo.metaTitle); image alts go to the alt of the mapped coverImage and ogImage, and the defaults match templates/sanity/. With Markdown, a front matter key, so posts keep the names your site already uses (for example seoDescription → description, publishedAt → date). Leave a value empty when your schema has nothing like it: the flow skips that field, leaves it out of the review score and names it once, never inventing one. Setup proposes the map from your schema (get_schema) or your existing posts."
+    },
+    "field_map_confirmed": {
+      "value": false,
+      "description": "true once a person has checked cms.field_map against the schema. Until then, blog-draft reads the schema before its first upload and proposes fixes."
+    }
+  },
+  "blog": {
+    "guidelines_file": {
+      "value": "blog/guidelines/guidelines.md",
+      "description": "Your writing rules for blog posts: voice, structure, what counts as a first-party claim. Every blog step follows them."
+    },
+    "context_file": {
+      "value": "blog/guidelines/context.md",
+      "description": "Background on your product, use cases and positioning that articles can draw on, longer than product.description."
+    },
+    "posts_folder": {
+      "value": "~/blog-desk/posts",
+      "description": "Folder where each post keeps its working files (article.md, fields.json, meta.json, review, images), one subfolder per slug. It lives outside the repository so articles and images don't weigh on it; ~ is your home folder. The local preview goes in a preview folder next to it."
+    },
+    "markdown_folder": {
+      "value": "content/blog",
+      "description": "With cms.store \"markdown\": the folder in this repository where finished posts are written as <slug>.md (front matter with every SEO field) and their images as <slug>/<name>.png. Point it at the folder your site builds the blog from."
+    },
+    "drive_upload": {
+      "value": "off",
+      "description": "\"after_publish\": once a post goes live, and after each update of it, the daily run copies its folder (article, fields, review, images) to Google Drive with the Google Drive connector. \"off\": the files stay only in posts_folder. You can also upload or download from the panel."
+    },
+    "drive_folder": {
+      "value": "",
+      "description": "The Google Drive folder where post files are kept, one subfolder per post. Open the folder you want in Google Drive and paste its link here (or just its id). Leave it empty and the first upload creates \"Blog Desk posts\" in My Drive and puts its link here."
+    },
+    "language": {
+      "value": "en",
+      "description": "Language your blog posts are written and published in."
+    },
+    "timezone": {
+      "value": "America/New_York",
+      "description": "Time zone of the publish date set on new drafts."
+    },
+    "internal_links": {
+      "value": [
+        {
+          "label": "Main site",
+          "url": "https://acmedesk.example/"
+        },
+        {
+          "label": "Pricing",
+          "url": "https://acmedesk.example/pricing"
+        },
+        {
+          "label": "Order lookup feature",
+          "url": "https://acmedesk.example/features/order-lookup"
+        }
+      ],
+      "description": "Pages of your site that posts should link to when the topic fits, with a natural anchor. Linking a success story does not make its figures citable: only quote what the linked page shows."
+    },
+    "image_model": {
+      "value": "gpt-image-2.5-sunburst",
+      "description": "OpenAI image model used for covers and body images. blog-image knows the sizes and quality levels each model accepts and falls back to a supported size when the model is older (for example gpt-image-1). The API key goes in .env, never here."
+    },
+    "image_style_folder": {
+      "value": "blog/guidelines/image-style",
+      "description": "Folder with example images of your look. They are sent to the image model as style references with every image, so covers and body images look like them. Name them cover-*.png for covers and body-*.png for body images; 2 to 4 of each is enough. Empty folder: the images follow image_style only."
+    },
+    "image_style": {
+      "value": "Clean flat illustration on a white background, two brand colours (deep blue and coral) with light grey accents, simple shapes, rounded corners, no gradients, no photos, short hand-lettered labels.",
+      "description": "Your visual style in words: background, palette, lettering, recurring characters or mascot, what to avoid. Added to every image prompt, next to the reference images."
+    }
+  },
+  "icps": {
+    "list": {
+      "value": [
+        {
+          "id": "icp_1",
+          "name": "Store owners and support leads at small online stores",
+          "weight": 1,
+          "roles": ["Founder", "Head of Customer Support", "Operations manager"],
+          "companies": "Online stores with 2 to 20 people answering customers",
+          "problems": [
+            "too many where-is-my-order emails",
+            "slow replies at peak season",
+            "answers scattered across email and chat"
+          ]
+        }
+      ],
+      "description": "Who you sell to. Each ICP has an id, a name, the roles that buy, the kind of company, the problems they search about, and a weight (1.0 for your main ICP, lower for secondary ones) that multiplies its topics' score. Topics that fit no ICP are discarded."
+    }
+  },
+  "budget": {
+    "ask_before_paid_calls": {
+      "value": true,
+      "description": "Only for human_in_the_loop. true: every step that spends money asks first, with its estimated cost, and waits for a yes: Manifold calls that cost credits and image generation; in a scheduled run with nobody there, the piece waits in waiting_input and the question goes in the daily summary. false: steps spend on their own up to the limits below. In autopilot paid steps never ask: they spend on their own up to the limits below, and a call over its limit does not run and goes in the summary."
+    },
+    "article_brief_credits": {
+      "value": 25,
+      "description": "Maximum Manifold credits the article brief (topic-ai-demand-research) may spend per article without asking. One brief usually costs about 14 credits. Finding gaps and prioritizing them is free."
+    },
+    "images_per_post": {
+      "value": 3,
+      "description": "Maximum images generated per post (cover plus body images, retries included) without asking, in autopilot or when ask_before_paid_calls is off. Each image is one paid call to the image model in blog.image_model. Above it: in human_in_the_loop the piece waits for the person; in autopilot no more are generated and the post goes on with the images it has."
+    },
+    "image_price_usd": {
+      "value": 0,
+      "description": "What one generated image costs you, in dollars, from your OpenAI pricing (it depends on the model and the quality). Only used to show spending in the panel; 0 hides the dollar estimate."
+    },
+    "competitor_analysis_credits": {
+      "value": 40,
+      "description": "Maximum Manifold credits one competitor analysis run may spend without asking. With 3 competitors per run, standard quality needs about 30 (36 if it also discovers competitors) and high quality about 60 (66). If a run would cost more, it asks first."
+    },
+    "competitor_analysis_quality": {
+      "value": "standard",
+      "description": "How deep each competitor is analyzed. \"standard\": the competitor's 100 highest-volume keywords that you don't rank for, kept only where the competitor is in Google's top 30. About 10 credits per competitor, about 30 per run with 3 competitors. Faster and cheaper, but many of those 100 are broad terms unrelated to your product, so it finds fewer topics. \"high\": 300 keywords per competitor, kept only where the competitor is in the top 10 (the searches that really bring it traffic). About 20 credits per competitor, about 60 per run with 3 competitors. Finds more niche topics with less noise. Discovering extra competitors adds about 6 credits to either. Make sure competitor_analysis_credits covers the run."
+    },
+    "human_request_credits": {
+      "value": 25,
+      "description": "Maximum Manifold credits a topic request may spend without asking. It measures the topic once, with the same 40 to 60 terms as the article brief (about 11 to 14 credits; 11 is Manifold's minimum for any keyword call with AI volume), and the brief reuses that measurement later, so the topic is never paid for twice. Nothing is spent when the topic comes already measured from the content map."
+    }
+  },
+  "automation": {
+    "description": "How the flow runs on its own. This is a layer above the steps: every step also works when you run it by hand, and none of them reads this section. Only the scheduler that launches the flow each day uses it.",
+    "autonomy": {
+      "value": "checkpoints",
+      "description": "How much the flow checks with you, in plain words. \"checkpoints\" (recommended): it stops to confirm the topic, approve the text and publish, and decides the rest. \"autopilot\": it asks nothing, publishes what passes the final review and spends within budget. \"hands_on\": it stops at every checkpoint (topic, your own data, text, images, publishing). A run started by hand can use another level for that run only, or a saved profile."
+    },
+    "profiles": {
+      "value": {},
+      "description": "Saved setups you can name when you start a post or a run by hand (\"write the next post with the quick profile\"), for example { \"quick\": { \"autonomy\": \"autopilot\", \"posts_per_day\": 1 } }. Keys are any automation setting. A profile named default applies by itself."
+    },
+    "mode": {
+      "value": "human_in_the_loop",
+      "description": "Legacy setting, kept for configs made before autonomy existed. When autonomy is set, it wins: checkpoints and hands_on run as \"human_in_the_loop\" (with the checkpoints each level turns on), autopilot as \"autopilot\". \"human_in_the_loop\": the daily run stops at the checkpoints you turn on below for you to confirm or suggest improvements, and continues after your answer. \"autopilot\": it asks nothing: no checkpoints, no paid step questions (it spends within budget), no publish approval. The daily run goes from topic to published post, new posts and updates alike, applying the quality checks itself, and tells you what it published. Autopilot never asks for first-party data (your own figures, cases, customer quotes): it writes without them and lists in the daily summary what would have made each post stronger; to get them in, use human_in_the_loop with the first_party_data checkpoint on, or give that material when you request the topic. In both modes you get a notice when a post can't go on (a review below review.min_score is never published) or when something was left out (a fact nobody could check); in autopilot these are notices, not questions. Start with human_in_the_loop until you trust the results."
+    },
+    "checkpoints": {
+      "description": "Where the daily run stops for you when mode is human_in_the_loop (ignored in autopilot). true stops and waits for your answer on that post; false lets the run decide with its own rules and go on. Turn them off one by one as you trust each step. They also apply to updates of published posts where the step exists (topic choice, the change list as text approval, publishing).",
+      "topic_choice": {
+        "value": true,
+        "description": "Before writing: confirm the topic the run picked from the queue, or name another. Off: it takes the next one by priority."
+      },
+      "first_party_data": {
+        "value": true,
+        "description": "While writing: answer the questions about your own data (figures, cases, quotes), at most 5, all at once. Only stops when the topic and the context don't already cover them. Off: it writes without first-party data, as in autopilot."
+      },
+      "text_approval": {
+        "value": true,
+        "description": "After the review: read the text with its SEO pack and scores in the local preview, see the fixes the review applied, and approve or ask for changes. Off: the text goes on when the review reaches review.min_score."
+      },
+      "images": {
+        "value": true,
+        "description": "After the images: accept the cover and body images in the local preview, or ask for new ones. Off: the generated images are used as they are."
+      },
+      "publish": {
+        "value": true,
+        "description": "Before publishing: the post is in the CMS as a draft and waits for you to publish it (from the CMS editor or by asking). Off: the run publishes it on its own once it is in the CMS and nothing blocks."
+      }
+    },
+    "posts_per_day": {
+      "value": 1,
+      "description": "How many new blog posts the daily run starts per day. Updates of published posts count separately (blog_updates_per_day). 0 pauses new posts while keeping the topic queue up to date."
+    },
+    "publish_times": {
+      "value": [],
+      "description": "When each day's new posts go live, in run_timezone: the first post that is ready at the first time, the second at the second, and so on (more posts than times: the extra ones go at the last time). A post ready before its time waits as a CMS draft, and the run creates a one-time scheduled task that puts it live at that time; a time already past means as soon as it is ready. Empty: every post goes live as soon as it is ready. Only for posts the run publishes on its own (autopilot, or the publish checkpoint off). Updates of published posts go live as soon as they are ready."
+    },
+    "blog_updates_per_day": {
+      "value": 2,
+      "description": "How many updates of published blog posts (topics in needs_update, destination blog_update) the daily run works per day, besides the new posts. The rest stays in the queue for the next days. Link updates queued after a post goes live are small and don’t count. 0 pauses blog updates."
+    },
+    "min_backlog": {
+      "value": 20,
+      "description": "Minimum number of topics that must always be waiting in the blog queues (status pending or needs_update). After each daily run, if fewer are left, the scheduler runs the competitor analysis (paid, within the budget) and step 2 to refill the queue. With 1 post a day, 30 topics is about a month of work."
+    },
+    "search_console_every_day": {
+      "value": true,
+      "description": "true: every daily run starts by reading Search Console (free): new gaps become topics, and published pages that lose ground or miss searches are marked needs_update the same day. false: Search Console is read only when the queue runs low."
+    },
+    "run_at": {
+      "value": "09:00",
+      "description": "Time of day the daily run starts, in run_timezone."
+    },
+    "run_timezone": {
+      "value": "America/New_York",
+      "description": "Time zone for run_at, as a tz name such as \"Europe/Madrid\" or \"America/New_York\"."
+    }
+  },
+  "review": {
+    "description": "How far the review goes before a post is ready. blog-review scores every post (content, Otterly readiness, GEO), applies its own fixes and checks again, without asking you each round. These two values decide when it stops.",
+    "min_score": {
+      "value": 80,
+      "description": "Minimum for each of the three scores, as a percentage of its maximum (content out of 100, Otterly readiness in %, GEO out of 85 before images and 100 after). A post that doesn't reach it after max_rounds is not published: you get a notice with the scores and what is left."
+    },
+    "max_rounds": {
+      "value": 4,
+      "description": "Maximum review rounds per post, counting the first. Each round applies the fixes and re-checks only the parts it changed. More rounds can reach a higher score but take longer."
+    }
+  },
+  "content_map": {
+    "description": "The content map: which themes your content covers, at which stage of the buyer's journey, and where the gaps are. Every page and every topic in the queue is assigned to one cluster and one stage, so the map can show coverage, the daily run can prioritize the weakest areas and every new piece links to its pillar page. content-map recalculates it once a week.",
+    "clusters": {
+      "value": [
+        {
+          "id": "inbox",
+          "name": "Shared inbox",
+          "pillar_url": "/shared-inbox",
+          "description": "Running email and chat from one place: assignments, tags, collision, templates."
+        },
+        {
+          "id": "orders",
+          "name": "Order questions",
+          "pillar_url": "/order-support",
+          "description": "Where-is-my-order, returns, refunds and the order data that answers them."
+        },
+        {
+          "id": "small-team",
+          "name": "Small support teams",
+          "pillar_url": "/small-teams",
+          "description": "Hiring, coverage, peak season and metrics for teams of 2 to 20."
+        },
+        {
+          "id": "automation",
+          "name": "Automation",
+          "pillar_url": "/automation",
+          "description": "Rules, macros and AI replies: what to automate first and how to measure it."
+        }
+      ],
+      "description": "The themes of your site, one per pillar page: id (short, stable), name, pillar_url (the page everything in the cluster links to, even if it doesn't exist yet) and description (what belongs in it, used to classify pages and topics). Add, rename or remove them here or in the dashboard; content-map reassigns pages and topics on its next run."
+    },
+    "stages": {
+      "value": [
+        {
+          "id": "understand",
+          "name": "Understand",
+          "description": "What it is and why it matters: definitions, problems, trends. Usually blog posts."
+        },
+        {
+          "id": "do",
+          "name": "Do",
+          "description": "How to do it: methods, playbooks, examples. Usually blog posts and guides."
+        },
+        {
+          "id": "choose",
+          "name": "Choose",
+          "description": "Picking a solution: comparisons, alternatives, pricing, success stories. Usually landing pages."
+        },
+        {
+          "id": "use",
+          "name": "Use",
+          "description": "Using the product: setup, features, troubleshooting. Usually help center articles."
+        }
+      ],
+      "description": "The stages of the buyer's journey, the columns of the map. Each page and topic gets one."
+    },
+    "refresh_day": {
+      "value": "monday",
+      "description": "Day of the week the daily run recalculates the map (in run_timezone)."
+    },
+    "top_gaps": {
+      "value": 5,
+      "description": "How many of the weakest cells the weekly map highlights, with a proposal for each."
+    },
+    "strong_position": {
+      "value": 10,
+      "description": "A covered cell counts as performing when its best page's average Google position over the last 90 days is at or above this value, or it gets clicks."
+    },
+    "strong_min_impressions": {
+      "value": 10,
+      "description": "Minimum impressions in the last 90 days for a page's position to count: a page seen 2 times at position 3 doesn't make its cell performing."
+    },
+    "measured_cells": {
+      "value": [],
+      "description": "Cells whose demand was measured and found close to zero, as {cluster, stage}. content-map adds them after a keyword check; they show as no demand instead of unexplored."
+    }
+  },
+  "advanced": {
+    "description": "Optional fine tuning. Every value here has a sensible default: leave this section as it is unless a step's results look off. Deleting a value makes the step use its default.",
+    "site_paths": {
+      "blog_path": {
+        "value": "/blog/",
+        "description": "URL prefix of blog posts. Topics whose page starts with it are routed to the blog update queue."
+      },
+      "help_path": {
+        "value": "/help/",
+        "description": "URL prefix of help center articles. Topics whose page starts with it are routed to the help update queue."
+      },
+      "landing_templates": {
+        "value": [],
+        "description": "URL prefixes of your landing pages (for example \"/vs/\", \"/alternatives/\"). The topic sources use them to tell landing topics from blog topics; empty means inferred from the sitemap. Landing topics wait in the queue for a person in this version."
+      }
+    },
+    "search_console_gaps": {
+      "period_days": {
+        "value": 90,
+        "description": "How many days of Search Console data to analyze, ending 3 days before today (Google data arrives with about 2 days of delay)."
+      },
+      "min_impressions": {
+        "value": 5,
+        "description": "Minimum impressions a group of related queries needs to be considered a gap. Raise it on high traffic sites to cut noise."
+      },
+      "top_positions": {
+        "value": 3,
+        "description": "A topic whose dedicated page already ranks at or above this position, with a healthy click-through rate and nothing outdated, is not a gap and is skipped."
+      },
+      "quick_win_positions": {
+        "value": [4, 15],
+        "description": "Position range (from, to) where a page that already ranks counts as a quick win: a small change to the title, meta description or intro could move it into the top positions."
+      },
+      "quick_win_min_impressions": {
+        "value": 50,
+        "description": "Minimum impressions for a page inside quick_win_positions to count as a quick win."
+      },
+      "ctr_min_clicks": {
+        "value": 20,
+        "description": "Minimum non-branded clicks in the period for the click-through rate to be meaningful. Below it (common on new sites or when most impressions come from AI answers), quick wins are found by position only."
+      },
+      "expected_ctr": {
+        "value": {
+          "1": 28,
+          "2": 15,
+          "3": 11,
+          "4-5": 7,
+          "6-10": 3,
+          "11-15": 1
+        },
+        "description": "Typical click-through rate (%) per Google position. A page whose CTR is below half of this is a quick win (only when the site has at least ctr_min_clicks clicks). Adjust it if your niche has its own benchmarks."
+      },
+      "strengthen_below_position": {
+        "value": 15,
+        "description": "An existing page on the topic that ranks below this position needs to be strengthened (new sections, better coverage), not just retitled."
+      },
+      "stale_after_days": {
+        "value": 180,
+        "description": "A page not updated in this many days (by its sitemap lastmod date) is checked for outdated information such as old years, prices or features. Queries that mention a year, pricing or \"latest\" trigger the check too, whatever the date."
+      },
+      "freshness_terms": {
+        "value": ["pricing", "price", "cost", "new", "latest"],
+        "description": "Words in a query that mean the searcher wants current facts. Together with any year in the query, they trigger an outdated-content check of the ranking page."
+      }
+    },
+    "prioritization": {
+      "top_position_upside": {
+        "value": 0.2,
+        "description": "Multiplier for topics where your page already ranks within search_console_gaps.top_positions: there is little room to grow, so they go down the list. 1 means no penalty."
+      }
+    },
+    "demand_research": {
+      "variants": {
+        "value": [40, 60],
+        "description": "How many short search terms (2 to 5 words) to generate and measure per article topic: minimum and maximum."
+      },
+      "reuse_days": {
+        "value": 90,
+        "description": "Every topic is measured once (by the topic request, the content map or the article brief) and saved in content-flow/output/demand/. The brief reuses a measurement up to this many days old instead of paying for a new one."
+      },
+      "primary_min_ai_volume": {
+        "value": 20,
+        "description": "Monthly AI prompt volume a term needs to be the article's primary keyword (or strong Google volume)."
+      },
+      "primary_min_ai_volume_rising": {
+        "value": 10,
+        "description": "Lower bar for the primary keyword when its AI volume is rising."
+      },
+      "secondary_min_ai_volume": {
+        "value": 5,
+        "description": "Monthly AI prompt volume for a secondary keyword (one H2 or FAQ each). Terms below it, with little Google volume, are left out of titles and headings."
+      }
+    },
+    "competitor_analysis": {
+      "competitors_per_run": {
+        "value": 3,
+        "description": "How many competitors to analyze per run. Each run takes the ones analyzed least recently, so all of them get covered over a few runs."
+      },
+      "min_volume": {
+        "value": 10,
+        "description": "Minimum monthly Google volume for a competitor keyword to be kept."
+      },
+      "discover_competitors": {
+        "value": true,
+        "description": "Whether to look for more competitors in Google results when product.competitors has fewer usable sites than competitors_per_run. It only runs in that case and costs about 6 credits. Set to false to analyze only the competitors you listed."
+      },
+      "serp_discovery_limit": {
+        "value": 20,
+        "description": "How many search competitors (sites that show up for the same queries as you) to look at when discovering competitors you haven't listed."
+      },
+      "min_shared_keywords": {
+        "value": 3,
+        "description": "Minimum keywords a site must share with you in Google results to count as a discovered competitor. On small sites most shared results are one-word name matches (sites with a similar name), which this filters out."
+      },
+      "exclude_domains": {
+        "value": [
+          "g2.com",
+          "capterra.com",
+          "gartner.com",
+          "reddit.com",
+          "youtube.com",
+          "linkedin.com",
+          "medium.com",
+          "forbes.com",
+          "wikipedia.org",
+          "quora.com"
+        ],
+        "description": "Sites never analyzed as competitors: marketplaces, review sites, media, social networks and very large platforms whose keywords are mostly their own brand."
+      }
+    },
+    "facts": {
+      "recheck_after_days": {
+        "value": 90,
+        "description": "Days after which a fact in facts.csv is considered old and is checked again before content uses it. A fact can set its own recheck_after_days (shorter for prices, longer for things that rarely change)."
+      }
+    },
+    "review": {
+      "min_gain_per_round": {
+        "value": 2,
+        "description": "Points a round must recover, across the three scores, for the review to go on. When a round gains less, the fixes left are minor or need something only you can give, so it stops early even if max_rounds is not reached."
+      }
+    },
+    "post_publish": {
+      "links_from_older_posts": {
+        "value": 3,
+        "description": "How many older published posts get a link to each new post (in the body and in their related articles), queued as small updates after it goes live. 0 turns it off."
+      }
+    }
+  },
+  "dashboard": {
+    "description": "The panel for the flow (Blog Desk by default). On your Mac it reads the files live; on the phone and the web it shows a cloud copy that the Mac app and the daily run keep up to date.",
+    "app_name": {
+      "value": "Blog Desk",
+      "description": "The panel's name, shown in its header. Call it whatever your team calls the blog."
+    },
+    "credit": {
+      "value": true,
+      "description": "Shows a small \"Open source by Zentesimal\" line at the bottom of the panel. false removes it. Nothing is ever added to your posts."
+    },
+    "artifact_url": {
+      "value": "",
+      "description": "Link of your published panel. The daily run uses it to apply what you queued from the phone and to refresh the cloud copy. Leave empty to skip both."
+    }
+  }
+}

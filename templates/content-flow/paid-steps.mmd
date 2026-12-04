@@ -1,0 +1,54 @@
+flowchart TB
+  classDef free fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef paid fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d,stroke-width:3px
+  classDef img fill:#ffedd5,stroke:#c2410c,color:#7c2d12,stroke-width:3px
+  classDef data fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef out fill:#f5f5f4,stroke:#57534e,color:#1c1917
+
+  subgraph IN["Topics enter the queue"]
+    direction TB
+    SC["<b>Search Console gaps</b><br/>every day<br/>queries you already rank for<br/><b>FREE</b>"]
+    CG["<b>💳 Competitor keyword gap</b><br/>only when the blog queue &lt; min_backlog<br/>their keywords with Google volume<br/><b>~10 to 20 credits per competitor</b><br/>(+6 to discover competitors)"]
+    HR["<b>💳 Topic request</b><br/>a person asks for a topic<br/>measures it once: 40 to 60 terms, Google + AI volume<br/><b>~11 to 14 credits</b>, none if it comes measured"]
+    CM["<b>💳 Content map, unexplored cell</b><br/>weekly, measures the cell's topic once<br/><b>~11 to 14 credits</b>"]
+    FR["<b>Filter by ICP and rank</b><br/><b>FREE</b>"]
+  end
+
+  TOP[("<b>topics.csv</b>")]
+
+  subgraph NEW["New blog post"]
+    direction TB
+    OV["Overlap check<br/><b>FREE</b>"]
+    BR["<b>💳 Brief</b> · topic-ai-demand-research<br/>vocabulary, frame, H2s, FAQ<br/><b>~14 credits</b> for Search Console and competitor topics<br/><b>0</b> when the topic was measured on entry"]
+    WR["Write, fact check, fields, review<br/><b>FREE</b>"]
+    IM["<b>🖼 Images</b> · OpenAI Image API<br/>cover + body images<br/><b>up to 3 per post</b> · billed by OpenAI"]
+    UP["Final review, Sanity upload, publish<br/><b>FREE</b>"]
+  end
+
+  UPD["<b>Blog update</b><br/>uses the queries Search Console already gave<br/><b>FREE</b>"]
+  LAND["<b>Landing topics</b><br/>wait for a person<br/>(not in this version)"]
+  PP["<b>After publishing</b><br/>Bing + Google crawl, links from older posts<br/><b>FREE</b>"]
+  LIVE["Live site"]
+
+  SC --> FR
+  CG --> FR
+  FR --> TOP
+  HR --> TOP
+  CM -- "with demand" --> HR
+  TOP -- blog_new --> OV --> BR --> WR --> IM --> UP --> LIVE
+  TOP -- blog_update --> UPD --> LIVE
+  TOP -. landing .-> LAND
+  LIVE --> PP
+
+  DEM[("<b>output/demand/</b><br/>one measurement per topic")]
+  HR -. "saves" .-> DEM
+  CM -. "saves" .-> DEM
+  DEM -. "reused, 0 credits" .-> HR
+  DEM -. "reused, 0 credits" .-> BR
+  CG -. "Google volume only:<br/>the brief adds AI volume" .-> BR
+
+  class SC,FR,OV,WR,UP,UPD,LAND,PP free
+  class CG,HR,CM,BR paid
+  class IM img
+  class TOP,DEM data
+  class LIVE out

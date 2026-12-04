@@ -1,0 +1,4 @@
+item_id,kind,topics,statement,source,approved,customer,recorded_on,used_in,notes
+fp-001,figure,orders; wismo,"Across 40 stores on Acme Desk, 31% of incoming emails in October asked where an order was.","Acme Desk support analytics, October 2026",yes,,2026-11-18,reduce-where-is-my-order-emails,
+fp-002,case,orders,Pebble & Pine added a tracking link to the shipping email and saw order-status emails fall from 120 to 70 a week.,"Customer interview, 2026-11-10",yes,Pebble & Pine,2026-11-18,reduce-where-is-my-order-emails,
+fp-003,quote,small-team,"""Peak season used to mean answering the same question 300 times."" Support lead, Pebble & Pine","Customer interview, 2026-11-10",yes,Pebble & Pine,2026-11-18,,

@@ -1,0 +1,48 @@
+flowchart TB
+  classDef input fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef tool fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-dasharray:5 3
+  classDef ask fill:#fce7f3,stroke:#be185d,color:#500724
+
+  T["<b>INPUT</b> · content-flow/topics.csv<br/>a topic in needs_update · blog_update<br/>type · reason · proposal · example queries"]
+  C["<b>INPUT</b> · content-flow/config.json<br/>cms · product voice and terms"]
+  S["<b>EXTERNAL</b> · the store<br/>the published post<br/>(Markdown file or Sanity)"]
+
+  subgraph SK["blog-post-update"]
+    direction TB
+    S1["1 · Pick the topic<br/>status → in_progress"]
+    S2["2 · Pull the live post<br/>store → article.md"]
+    S3{"3 · What does the topic ask for?"}
+    Q["Quick win<br/>title · meta · first paragraph"]
+    G["Strengthen<br/>new H2, table or FAQ for the missed queries"]
+    O["Outdated<br/>fact checked on its source"]
+    FC["fact-check<br/>facts.csv · primary source · ask once"]
+    S4["4 · Change list + score before and after<br/>before / after · sources · slug unchanged"]
+    A{"Accept?"}
+    S5["5 · Draft of the published post<br/>updatedAt = today · history in notes"]
+    S1 --> S2 --> S3
+    S3 --> Q --> FC
+    S3 --> G --> FC
+    S3 --> O --> FC
+    FC --> S4
+    FC -. "unresolved, person in the loop" .-> W["topic → waiting_input"]
+    S4 --> A
+    A -- "accepted changes" --> S5
+  end
+
+  T --> SK
+  C --> SK
+  S -. live post .-> S2
+  S5 -. draft .-> S
+
+  R["<b>OUTPUT</b> · draft (update.md or Sanity draft) + topics.csv<br/>topic-sync moves it to review,<br/>then to published"]
+  S5 --> R
+
+  class T,C input
+  class S tool
+  class S1,S2,Q,G,O,S4,S5,FC step
+  class W ask
+  class S3,A ask
+  class R out
+  style SK fill:#faf5ff,stroke:#c4b5fd

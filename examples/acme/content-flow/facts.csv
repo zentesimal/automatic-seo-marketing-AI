@@ -1,0 +1,3 @@
+fact_id,owner,entity,fact,value,source,verified_on,recheck_after_days,notes,approved,approved_on
+f-001,own,Acme Desk,Starting price,$29 per seat per month,https://acmedesk.example/pricing,2026-11-18,30,,yes,2026-11-18
+f-002,own,Acme Desk,Order lookup works with,hosted store platforms with an orders API,https://acmedesk.example/integrations,2026-11-18,90,,yes,2026-11-18

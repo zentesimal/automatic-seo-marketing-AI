@@ -1,0 +1,60 @@
+flowchart TB
+  classDef data fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef ext fill:#fef3c7,stroke:#b45309,color:#78350f
+  classDef todo fill:#f5f5f4,stroke:#a8a29e,color:#57534e,stroke-dasharray:5 3
+
+  CFG["<b>config.json</b> · control center<br/>site · product · ICPs · competitors<br/>store: Markdown or Sanity · SEO data: Manifold, CSV or none<br/>voice · budget · review: min score 80, max 4 rounds<br/>only your changes; defaults from config.example.json"]
+  ORCH["<b>Daily run</b> · content-flow-daily-run<br/>scheduled task (Claude desktop app), reads automation:<br/>autonomy, posts per day, publish times, minimum backlog"]
+
+  S1A["<b>1a · Search Console gaps</b><br/>queries you rank for without content,<br/>and live pages that rank weakly<br/>Manifold or a CSV export · free"]
+  S1B["<b>1b · Competitor keyword gap</b><br/>what they rank for and you don't<br/>optional, Manifold · ~30 credits per run"]
+  S1C["<b>1c · Topic requests</b><br/>a person asks in the chat<br/>can be urgent"]
+  S2["<b>2 · Filter by ICP and rank</b><br/>each source ranked on its own · free"]
+
+  EXT["Your posts: Markdown files or Sanity<br/>live sitemap"]
+  ENTRY["<b>seo-blog</b> · the entry point<br/>one post now, without setup,<br/>or setup that ends with the first post"]
+  SYNC["<b>topic-sync</b><br/>sets every status from what it sees"]
+  TOP["<b>topics.csv</b> · single source of truth<br/>pending · in_progress · waiting_input<br/>review · published · needs_update · discarded"]
+  MAP["<b>4 · Content map</b> · weekly<br/>clusters × stages · coverage<br/>weakest cells and missing pillars"]
+
+  FACTS["<b>facts.csv</b><br/>canonical facts, via fact-check"]
+  FP["<b>first-party.csv</b><br/>own figures, cases, observations"]
+
+  BLOG["<b>3 · Blog new</b> · local until the upload<br/>⏸ pick + overlap check<br/>brief (Manifold ~14 credits, else marked<br/>demand not measured)<br/>⏸ write, asks for first-party data<br/>every SEO field in fields.json<br/>review in rounds (3 scores + fields)<br/>⏸ text approval in the local preview<br/>⏸ images with reference images<br/>final review, then one write:<br/>a Markdown file or a Sanity draft<br/>⏸ publish"]
+  UPD["<b>3 · Blog update</b><br/>change list before / after<br/>draft of the live post (update.md for Markdown)<br/>slug never changes"]
+  LAND["<b>3 · Landing topics</b><br/>wait for a person<br/>(not in this version)"]
+
+  LIVE["<b>Live site</b> · blog"]
+  PP["<b>After publishing</b><br/>Bing + Google crawl (Manifold)<br/>older posts queued to link to it"]
+
+  CFG -.-> S1A & S1B & S1C
+  ORCH -.-> CFG
+  ENTRY -.-> ORCH
+  ENTRY -. "one post" .-> BLOG
+  ORCH -. "runs every step in order" .-> TOP
+  S1A --> S2
+  S1B --> S2
+  S2 --> TOP
+  S1C --> TOP
+  EXT --> SYNC --> TOP
+  TOP -- blog_new --> BLOG
+  TOP -- blog_update --> UPD
+  TOP -. landing_new / landing_update .-> LAND
+  TOP -.-> MAP
+  MAP -. "gaps and proposals" .-> TOP
+  FACTS -.-> BLOG & UPD
+  FP -.-> BLOG
+  BLOG --> LIVE
+  UPD --> LIVE
+  LIVE --> PP
+  PP -- needs_update --> TOP
+
+  class CFG,TOP,FACTS,FP data
+  class S1A,S1B,S1C,S2,SYNC,BLOG,UPD,LAND,PP step
+  class LIVE out
+  class EXT ext
+  class ENTRY step
+  class MAP step
+  class ORCH step

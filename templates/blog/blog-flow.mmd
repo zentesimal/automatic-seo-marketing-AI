@@ -1,0 +1,44 @@
+flowchart TB
+  classDef input fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef stop fill:#fef3c7,stroke:#b45309,color:#78350f
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef warn fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+
+  Q["<b>INPUT</b> · content-flow/topics.csv<br/>next blog_new topic · urgent first"]
+  C["<b>INPUT</b> · config.json<br/>automation.autonomy (checkpoints · hands_on · autopilot)<br/>seo.source · cms.store · review"]
+
+  subgraph LOCAL["Local only, the store untouched"]
+    direction TB
+    S1["1 · Pick the topic<br/>topic-overlap-check: already answered? → update instead"]
+    B["Brief · topic-ai-demand-research<br/>measured (Manifold) or demand not measured"]
+    P1(["⏸ topic_choice<br/>checkpoints · hands_on"])
+    S2["2 · Write · blog-write · article.md<br/>first-party.csv · fact-check every figure"]
+    P2(["⏸ first_party_data · hands_on<br/>max 5 questions at once"])
+    S3["3 · Every post field · fields.json<br/>SEO title · excerpt · summary · FAQ<br/>topics · related articles · author · alts"]
+    S4["4 · Review · full<br/>text + every field · rounds until min_score"]
+    P3(["⏸ text_approval · checkpoints · hands_on<br/>local preview: text, every field, scores, fixes"])
+    S6["6 · Images · cover = OG + 1 to 2 body<br/>skipped with a notice without an image key"]
+    P4(["⏸ images · hands_on<br/>local preview"])
+    S8["8 · Review · final<br/>publish checks + rounds"]
+    S1 --> P1 --> B --> S2 --> P2 --> S3 --> S4 --> P3 --> S6 --> P4 --> S8
+  end
+
+  S9["9 · Upload, once · blog-draft<br/>Markdown: content/blog/slug.md with draft: true<br/>Sanity: one draft with images + every field"]
+  P5(["⏸ publish · checkpoints · hands_on<br/>autopilot publishes on its own"])
+  O["<b>OUTPUT</b> · published post<br/>topic-sync → published"]
+  S11["11 · blog-post-publish<br/>crawl requests (Manifold) · older posts queued to link to it"]
+  N["<b>NOTICE</b> · below min_score, blocking, or a fact only you know<br/>always reaches you · topic → waiting_input"]
+
+  Q --> S1
+  C -.-> LOCAL
+  S8 --> S9 --> P5 --> O --> S11
+  S4 -. stops below minimum .-> N
+  S8 -. stops below minimum .-> N
+
+  class Q,C input
+  class S1,B,S2,S3,S4,S6,S8,S9,S11 step
+  class P1,P2,P3,P4,P5 stop
+  class O out
+  class N warn
+  style LOCAL fill:#faf5ff,stroke:#c4b5fd

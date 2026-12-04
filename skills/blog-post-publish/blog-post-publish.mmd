@@ -1,0 +1,31 @@
+flowchart TB
+  classDef input fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef tool fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-dasharray:5 3
+
+  T["<b>INPUT</b> · topics.csv<br/>published posts with no post-publish note"]
+  M["<b>EXTERNAL</b> · Manifold · free · optional<br/>Bing URL submit · Google sitemap<br/>skipped without it"]
+  S["<b>EXTERNAL</b> · the store · read only<br/>Markdown files or Sanity<br/>published posts, topics, related articles"]
+
+  subgraph SK["blog-post-publish · once per post"]
+    direction TB
+    A1["1 · Ask for a crawl<br/>Bing: the URL · Google: the sitemap"]
+    A2["2 · Pick the closest older posts<br/>links between them · shared topics · same question"]
+    A3["3 · Queue a small update for each<br/>link in the body + related articles"]
+    A4["4 · Note it on the new post's topic"]
+    A1 --> A2 --> A3 --> A4
+  end
+
+  T --> SK
+  M -.-> A1
+  S -.-> A2
+
+  O["<b>OUTPUT</b> · topics.csv<br/>older posts → needs_update<br/>made later by blog-post-update"]
+  SK --> O
+
+  class T input
+  class M,S tool
+  class A1,A2,A3,A4 step
+  class O out
+  style SK fill:#faf5ff,stroke:#c4b5fd

@@ -1,0 +1,38 @@
+flowchart TB
+  classDef input fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef stop fill:#fef3c7,stroke:#b45309,color:#78350f
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+
+  T["<b>INPUT</b> · the topic + brief<br/>topic · proposal · terms · queries · notes"]
+  F["<b>INPUT</b> · first-party.csv<br/>own figures, observations, cases, opinions"]
+  X["<b>INPUT</b> · context file + guidelines + config<br/>voice · terms · citable customers"]
+
+  subgraph SK["blog-write"]
+    direction TB
+    W1["1 · Question, reader, 40 to 60 word answer"]
+    W2["2 · Inventory of own material"]
+    W3{"3 · Minimum met?<br/>1 own figure · 1 example · a stance"}
+    Q(["⏸ first_party_data<br/>≤5 questions at once<br/>answers saved to first-party.csv"])
+    A["Autopilot: no questions, no markers<br/>method · nuance · curation instead"]
+    W4["4 · Angle · 5 · Skeleton<br/>an effort element per section"]
+    W6["6 · Write · fact-check every figure"]
+    W7["7 · Self-check · how to strengthen it"]
+    W1 --> W2 --> W3
+    W3 -- yes --> W4
+    W3 -- "no · with a person" --> Q --> W4
+    W3 -- "no · autopilot" --> A --> W4
+    W4 --> W6 --> W7
+  end
+
+  T --> SK
+  F -.-> W2
+  X -.-> SK
+  O["<b>OUTPUT</b> · posts_folder/slug/<br/>article.md · writing-notes.md"]
+  SK --> O
+
+  class T,F,X input
+  class W1,W2,W3,W4,W6,W7,A step
+  class Q stop
+  class O out
+  style SK fill:#faf5ff,stroke:#c4b5fd

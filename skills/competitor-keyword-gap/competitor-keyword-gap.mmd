@@ -1,0 +1,42 @@
+flowchart TB
+  classDef input fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef tool fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-dasharray:5 3
+
+  I["<b>INPUT</b> · content-flow/config.json<br/>product.competitors (name + domain)<br/>budget.competitor_analysis_credits = 40<br/>quality = standard (100 keywords, top 30) or high (300, top 10)<br/>advanced: 3 per run · min volume 10 · discover_competitors = true"]
+  T["<b>EXTERNAL_TOOL · Manifold</b> (paid, ~30 credits standard / ~60 high, +6 if discovery runs)<br/>seo_get_serp_competitors<br/>seo_get_keyword_gap<br/>without Manifold: step skipped"]
+  W["<b>EXTERNAL · your site</b><br/>full sitemap.xml<br/>(direct read, no cost)"]
+
+  subgraph SK["competitor-keyword-gap"]
+    direction TB
+    S1["1 · Pick 3 competitors from the config<br/>least recently analyzed first"]
+    S2{"2 · Enough competitors?"}
+    S2b["Discover in Google results<br/>only if discover_competitors = true<br/>sites sharing 3+ keywords"]
+    S3["3 · Pull the gap<br/>100 or 300 keywords they rank for and you don't + their page"]
+    S4["4 · Clean<br/>drop brand searches, off-topic, low volume,<br/>competitor below top 30 / top 10"]
+    S5["5 · Group by intent<br/>highest volume · KD · competitors · their URLs"]
+    S6["6 · Cross-check and classify<br/>do you have a page on the topic?"]
+    S1 --> S2
+    S2 -- yes --> S3
+    S2 -- no --> S2b --> S3
+    S3 --> S4 --> S5 --> S6
+  end
+
+  I --> SK
+  T -. competitors · keywords .-> SK
+  W -. published URLs .-> SK
+
+  O["<b>OUTPUT</b> · competitors-domain-date.csv<br/>same types as step 1a, plus search volume<br/>and the competitor pages that rank"]
+  SK --> O
+
+  O --> O1["<b>new_post</b><br/>no page on the topic"]
+  O --> O2["<b>landing</b><br/>comparison or alternative intent"]
+  O --> O3["<b>strengthen_existing</b><br/>your page exists but doesn't rank"]
+  O --> N["step 2 · topic-filter-and-rank<br/>ranks it as its own list, next to the Search Console one"]
+
+  class T,W tool
+  class I input
+  class S1,S2,S2b,S3,S4,S5,S6 step
+  class O,O1,O2,O3,N out
+  style SK fill:#faf5ff,stroke:#c4b5fd

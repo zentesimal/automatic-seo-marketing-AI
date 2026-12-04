@@ -1,0 +1,37 @@
+flowchart TB
+  classDef input fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef tool fill:#fef3c7,stroke:#b45309,color:#78350f,stroke-dasharray:5 3
+
+  I["<b>INPUT</b> · content-flow/config.json<br/>all optional, empty = default or inferred<br/>site: domain, brand, ignore terms, language, landing templates<br/>product: competitors, terms to avoid, voice<br/>search_console_gaps: periods, positions, CTR, freshness"]
+  T["<b>EXTERNAL</b> · seo.source (free)<br/>manifold: console_list_properties,<br/>console_get_search_analytics, console_get_sitemaps<br/>or gsc_csv: Queries.csv + Pages.csv export<br/>none: no gaps, stops"]
+  W["<b>EXTERNAL · your site</b><br/>full sitemap.xml + page HTML<br/>(direct read, no cost)"]
+
+  subgraph SK["search-console-gap-analysis"]
+    direction TB
+    S1["1 · Pick the site<br/>(Search Console property)"]
+    S2["2 · Queries + ranking page<br/>impressions, clicks, position"]
+    S3["3 · Published inventory<br/>every URL + lastmod in the sitemap"]
+    S4["4 · Clean and group<br/>drop brand, ignore terms and noise · group by intent<br/>list doubtful names"]
+    S5["5 · Cross-check and classify<br/>is there a page on the topic? does it rank? is it indexed? is it current?"]
+    S1 --> S2 --> S3 --> S4 --> S5
+  end
+
+  I --> SK
+  T -. queries · sitemap URL .-> SK
+  W -. published URLs · page text .-> SK
+
+  O["<b>OUTPUT</b> · gaps-domain-date.csv<br/>one row per gap<br/>type · reason · topic · impressions · clicks · ctr · position<br/>current page · existing page · example queries · proposal"]
+  SK --> O
+
+  O --> O1["<b>new_post</b><br/>no page on<br/>the topic"]
+  O --> O2["<b>landing</b><br/>comparative or product intent<br/>with no /vs/ or /for/ page"]
+  O --> O3["<b>strengthen_existing</b><br/>the page exists but doesn't rank,<br/>misses a section or isn't indexed"]
+  O --> O4["<b>modify_existing</b><br/>the right page ranks but needs a change<br/>quick_win: position 4 to 15 or low CTR<br/>outdated: old year, price or feature"]
+
+  class T,W tool
+  class I input
+  class S1,S2,S3,S4,S5 step
+  class O,O1,O2,O3,O4 out
+  style SK fill:#faf5ff,stroke:#c4b5fd

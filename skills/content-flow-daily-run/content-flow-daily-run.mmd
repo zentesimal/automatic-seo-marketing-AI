@@ -1,0 +1,34 @@
+flowchart TB
+  classDef data fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef step fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+  classDef stop fill:#ffe4e6,stroke:#be123c,color:#4c0519
+  classDef out fill:#dcfce7,stroke:#15803d,color:#14532d
+
+  T["<b>Scheduled task</b> · every day at run_at<br/>on the computer that holds the repo"]
+  CFG["<b>config.json</b> · automation<br/>autonomy · posts_per_day · blog_updates_per_day · publish_times<br/>seo.source · cms.store · min_backlog · budget"]
+
+  S1["<b>1 · Start</b><br/>read config · check branch (never main)<br/>Search Console gaps + filter and rank (free; skipped with seo.source none)<br/>topic-sync · phone actions · requests"]
+  S2["<b>2 · Take stock</b><br/>waiting for the person · in progress<br/>blog backlog · landing topics waiting"]
+  S3["<b>3 · After publishing</b><br/>blog-post-publish for posts<br/>published since the last run"]
+  S4["<b>4 · Landings</b><br/>not in this version:<br/>landing topics wait for a person"]
+  S5["<b>5 · Blog pieces</b><br/>new posts × posts_per_day · updates × blog_updates_per_day (2)<br/>in progress first, then urgent, requests, the rest<br/>the rest waits in the queue"]
+  CP["⏸ <b>Checkpoint on?</b><br/>topic → waiting_input with the question<br/>move to the next piece"]
+  S6["<b>6 · Refill</b> if backlog < min_backlog<br/>competitor gap (Manifold only, within budget)<br/>filter and rank · content map on Mondays"]
+  S7["<b>7 · Commit</b><br/>only what the run wrote (+ Markdown posts) · no push"]
+  S8["<b>8 · Daily summary</b><br/>waiting for you · done · notices<br/>stronger with · queue and credits"]
+  PT["<b>Daily publish task</b> per publish time<br/>puts live the posts whose time has come"]
+  P["<b>Person answers</b> in the run's session<br/>or in Blog Desk (Mac or phone)"]
+  C["<b>Continue</b><br/>each piece to its next checkpoint or the end<br/>commit · update the summary"]
+
+  T --> S1
+  CFG -.-> S1
+  S1 --> S2 --> S3 --> S4 --> S5
+  S5 -- "checkpoints · hands_on" --> CP --> S5
+  S5 -. "post waits for its time" .-> PT
+  S5 --> S6 --> S7 --> S8
+  S8 -. "questions" .-> P --> C --> S8
+
+  class CFG data
+  class S1,S2,S3,S4,S5,S6,S7,C,PT step
+  class CP stop
+  class S8,P out
