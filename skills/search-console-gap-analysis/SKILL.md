@@ -68,7 +68,8 @@ When a value was inferred, suggest filling it in `config.json` so the next run i
    - Remove branded queries: use `site.brand` and `site.brand_variants`; if empty, infer the brand from the domain (its main word, plus any obvious variants and misspellings that show up in the data).
    - Also remove search operators (`site:`), queries containing any `site.ignore_terms`, and queries that land on a page only because of an unrelated name match (for example, "othertool integrations").
    - Keep a list of **doubtful matches**: names you dropped as unrelated, and names you kept that could be a misspelling of the brand or of a product name (for example "acmi desk" for a brand "Acme Desk"). Don't build a `landing` or `new_post` on a doubtful name without writing "verify first: competitor or brand misspelling?" in `proposal`.
-   - Long, prompt-like queries **stay**: they usually come from AI engines.
+   - **Set synthetic prompts aside.** AI visibility trackers send made-up personas to search engines, and their prompts show up as queries. They describe the asker instead of asking: "I am a 35-44 year old chief customer officer", "my main pain points are…", the company size, a budget, a list of requirements. Nobody clicks them, so they inflate impressions and make a page look stronger than it is. Leave them out of every group, count and example query, and keep them in a separate list: how many queries, how many impressions, and the pages they land on.
+   - Other long, natural questions **stay**: they usually come from AI engines.
    - Group by intent. For each group, get: impressions, clicks, impression-weighted average position, the top-ranking page, and 3 to 5 example queries.
    - Drop groups below `min_impressions`.
 
@@ -110,6 +111,7 @@ In the chat, give a short table per type with the best gaps and state:
 - the settings you used, marking which were inferred (brand, landing templates) and suggesting to save them in `config.json`;
 - the doubtful matches, each with a suggestion: add it to `site.brand_variants` (it's the brand), to `site.ignore_terms` (unrelated), or keep it (real competitor);
 - whether the CTR rule was used or skipped, and whether `<lastmod>` was useful;
+- the synthetic prompts set aside: how many queries and impressions, and the pages they inflate most (a page whose impressions are mostly synthetic is not a sign that it works);
 - if clicks are close to zero, that the signal is more about AI visibility than traffic.
 
 ## Notes

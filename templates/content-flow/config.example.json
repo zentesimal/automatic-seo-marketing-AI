@@ -489,6 +489,14 @@
       "top_position_upside": {
         "value": 0.2,
         "description": "Multiplier for topics where your page already ranks within search_console_gaps.top_positions: there is little room to grow, so they go down the list. 1 means no penalty."
+      },
+      "far_position": {
+        "value": 30,
+        "description": "Average position beyond which a page is far from the first page of Google."
+      },
+      "far_position_upside": {
+        "value": 0.3,
+        "description": "Multiplier for updates of pages ranking beyond far_position: they are far from the first page, so they go down the list and the flow focuses on pages close to it. 1 means no penalty."
       }
     },
     "demand_research": {

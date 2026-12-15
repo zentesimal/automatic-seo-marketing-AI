@@ -29,6 +29,8 @@ All settings live in `content-flow/config.json` (project root), the flow's contr
 | `advanced.search_console_gaps.period_days`                       | `90`                      | Turns impressions into a monthly figure                                                            |
 | `advanced.search_console_gaps.top_positions`                     | `3`                       | At or above it, a page has little room to grow                                                     |
 | `advanced.prioritization.top_position_upside`                    | `0.2`                     | Score multiplier for those topics                                                                  |
+| `advanced.prioritization.far_position`                           | `30`                      | Beyond it, a page is far from the first page                                                       |
+| `advanced.prioritization.far_position_upside`                    | `0.3`                     | Score multiplier for updates of those pages                                                        |
 
 If `icps.list` is empty, stop: the filter can't run without at least one ICP. Ask the user for it and point them to `content-flow/SETUP.md`.
 
@@ -50,7 +52,7 @@ If `icps.list` is empty, stop: the filter can't run without at least one ICP. As
    - Topics that don't show up in this run stay as they are.
 
 5. **Score inside each source**, for topics with `status` `pending` or `needs_update`. Never compare scores across sources.
-   - **`search_console`**: `monthly_impressions` = `impressions` × 30 / `period_days`; `upside` = `top_position_upside` when the topic is an update and `avg_position` is within `top_positions`, otherwise 1; `score` = `monthly_impressions` × the ICP's `weight` × `upside`, rounded to one decimal.
+   - **`search_console`**: `monthly_impressions` = `impressions` × 30 / `period_days`; `upside` = `top_position_upside` when the topic is an update and `avg_position` is within `top_positions`, `far_position_upside` when the topic is an update and `avg_position` is beyond `far_position` (the page is far from the first page, so the flow spends its updates on pages close to it), otherwise 1; `score` = `monthly_impressions` × the ICP's `weight` × `upside`, rounded to one decimal.
    - **`competitors`**: `score` = `search_volume` × the ICP's `weight`, rounded.
    - **`human_request`**: no score.
 

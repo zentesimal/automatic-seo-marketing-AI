@@ -1,8 +1,10 @@
-# Self-Healing Autopilot SEO Blog: a company blog that runs itself
+# Self-Healing Autopilot SEO Blog: an AI SEO blog writer for Claude Code
 
-**Claude Code skills that find what your buyers search for, write and review the posts, publish them as Markdown files or to Sanity, and keep what's already published up to date.** Start with one post in a few minutes; turn on the daily run when you trust it. You decide how much it asks you: at every step, at a few checkpoints, or nothing at all.
+**Open-source Claude Code skills that run your company blog: they find what your buyers search for, write and review the posts, publish them as Markdown files or to Sanity, and keep what's already published up to date.** Start with one post in a few minutes; turn on the daily run when you trust it. You decide how much it asks you: at every step, at a few checkpoints, or nothing at all.
 
 Built and used in production by [Zentesimal](https://zentesimal.com/?utm_source=github&utm_medium=oss&utm_campaign=self-healing-autopilot-seo-blog), AI agents for customer support. We run our own blog with it. Free and MIT-licensed.
+
+[Quickstart](#quickstart) · [Use cases](#use-cases) · [Alternatives](#how-it-compares-with-outrank-koala-ai-and-claude-seo) · [FAQ](#faq) · [Requirements and costs](#requirements)
 
 ![A finished post with every SEO field in the local preview, next to the topic queue, from the invented Acme Desk example](docs/preview.png)
 
@@ -50,6 +52,27 @@ Try it with no data of your own: [`examples/acme/`](examples/acme/) is a fiction
 - **Publishes** at the times you choose, and asks search engines to crawl it when Manifold is connected.
 - **Heals what's published**: posts that lose positions, miss searches or carry outdated facts get a reviewed update, and older posts get links to the new ones.
 - **Commits locally** what each run did. It never pushes or merges.
+
+## Use cases
+
+- **A startup or SaaS blog on autopilot:** one post a day from what your buyers search for, written to your Next.js, Astro, Hugo or other static site as Markdown.
+- **A company blog in Sanity:** drafts mapped to your own schema, published from Studio, the panel or the daily run.
+- **Search Console quick wins:** queries you already show up for without a page that answers them become the next posts.
+- **Refreshing old posts:** posts that lose positions, miss searches or carry outdated facts get a reviewed update.
+- **Writing for AI search (GEO):** every post is scored for AI answer engines as well as Google before it goes out.
+- **One post, right now:** ask for a post about a topic; setup can wait.
+
+## How it compares with Outrank, Koala AI and claude-seo
+
+| Option                                                   | What it is                                                                                                  | Runs where, and cost                                          | Best when                                                                                                                                    |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Outrank](https://www.outrank.so)                        | Hosted AI SEO tool: finds keywords, writes and publishes an article a day, builds backlinks                 | Hosted, subscription                                          | You want a hands-off service publishing to WordPress, Webflow or Shopify                                                                     |
+| [Koala AI](https://koala.sh)                             | Hosted AI writer: articles from a keyword with SERP research; an SEO agent plans topics from Search Console | Hosted, free tier and subscriptions                           | You want one-click articles in a web app, published to WordPress, Shopify, Webflow or Ghost                                                  |
+| [claude-seo](https://github.com/AgricIDaniel/claude-seo) | Open-source Claude Code plugin for SEO audits (technical, schema, AI search) and content briefs             | Your computer, MIT                                            | You need a site audit rather than posts; it works alongside this one                                                                         |
+| Claude or ChatGPT by hand                                | A chat you paste a brief into                                                                               | Your plan                                                     | An occasional post you edit yourself                                                                                                         |
+| **This repo**                                            | Claude Code skills that find topics, write, fact-check, review, illustrate, publish and update posts        | Your computer, MIT; you pay only for the services you turn on | You want the topic queue and posts in your own repo, as Markdown or in Sanity, written from your own evidence, with the approvals you choose |
+
+What this one doesn't do: WordPress, backlinks or a hosted version. Reviewed in December 2026 from each project's own page.
 
 ## The skills
 
@@ -166,6 +189,26 @@ No account with us, no telemetry. The only network calls are the ones each step 
 - Landing pages. The sources still flag comparison and product searches as landing topics; they wait in the queue for you.
 - CMSs other than Sanity. Markdown covers most static sites; adding a CMS is mostly the upload and the sync (see [CONTRIBUTING](CONTRIBUTING.md)).
 - A hosted version.
+
+## FAQ
+
+**Is it free?**
+The skills are MIT-licensed. They run in Claude Code, which needs a Claude plan. Optional services bill you directly: Manifold credits for SEO data, OpenAI for images.
+
+**Does it work with WordPress?**
+Not in this version. It writes Markdown files for any static site or framework, or drafts in Sanity.
+
+**Do I need Search Console or an SEO tool?**
+No. It works with topics you give it, with a free Search Console CSV export, or with live data through Manifold.
+
+**Will it publish without asking me?**
+Only on `autopilot`. The default, `checkpoints`, stops to confirm the topic, approve the text and publish.
+
+**Does it write for ChatGPT, Perplexity and AI Overviews?**
+Every post gets an AI-search readiness score (a summary block, self-contained sections, specific and direct claims, defined terms, structured data) alongside its SEO and publish-field score.
+
+**Does it send my data anywhere?**
+No account with us and no telemetry. It calls only your site and the services you turn on.
 
 ## Built by Zentesimal
 
