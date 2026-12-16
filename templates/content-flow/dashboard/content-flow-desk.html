@@ -1583,6 +1583,18 @@
     for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0
     return (x >>> 0).toString(36)
   }
+  // A database document holds at most 256 KiB, so a longer text is stored as `key`, `key.2`, `key.3`…
+  const PART_CHARS = 120000
+  function splitText(text) {
+    const parts = []
+    for (let i = 0; i < text.length || !parts.length; ) {
+      let end = i + PART_CHARS
+      if (/[\uD800-\uDBFF]/.test(text[end - 1] || '')) end--
+      parts.push(text.slice(i, end))
+      i = end
+    }
+    return parts
+  }
   const isMirror = () => S.mode === 'mirror'
   async function pushMirror() {
     if (!S.db || !S.texts) return
@@ -1605,7 +1617,12 @@
         }
         const hsh = hashOf(text)
         if (S.pushed[key] === hsh) continue
-        await S.db.doc(`mirror/${key}`).set({ text, updated_at: new Date().toISOString() })
+        const parts = splitText(text)
+        const updated_at = new Date().toISOString()
+        // The extra parts go first, so the main document never announces a part that isn't there yet.
+        for (let i = parts.length; i > 1; i--)
+          await S.db.doc(`mirror/${key}.${i}`).set({ text: parts[i - 1], updated_at })
+        await S.db.doc(`mirror/${key}`).set({ text: parts[0], parts: parts.length, updated_at })
         S.pushed[key] = hsh
         changed++
       }
@@ -1628,10 +1645,22 @@
     try {
       const keys = [...Object.keys(MIRROR), 'runs', 'meta']
       const snaps = await Promise.all(keys.map((k) => S.db.doc(`mirror/${k}`).get()))
-      const get = (k) => {
-        const s = snaps[keys.indexOf(k)]
-        return s.exists ? s.data() : null
-      }
+      const docs = {}
+      await Promise.all(
+        keys.map(async (k, i) => {
+          if (!snaps[i].exists) return
+          const d = snaps[i].data()
+          const rest = await Promise.all(
+            Array.from({ length: (d.parts || 1) - 1 }, (_, n) =>
+              S.db.doc(`mirror/${k}.${n + 2}`).get()
+            )
+          )
+          docs[k] = rest.length
+            ? { ...d, text: d.text + rest.map((s) => s.data()?.text || '').join('') }
+            : d
+        })
+      )
+      const get = (k) => docs[k] || null
       if (!get('config')) {
         S.config = null
         S.error = `No cloud copy yet. Open ${appName()} on your Mac once, or let the daily run finish, and it appears here.`
@@ -7097,6 +7126,7 @@
           })
         : null,
       setupPanel(),
+      repoPanel(),
       essentials,
       paidPanel(),
       postFilesPanel(),
@@ -7830,6 +7860,56 @@
   // ---------- end ----------
 
   // ---------- connect / install ----------
+  function repoPanel() {
+    if (!canFiles()) return null
+    const input = h('input', {
+      id: 'repo-folder',
+      type: 'text',
+      class: 'mono',
+      style: 'width:100%',
+      value: S.repo,
+      spellcheck: 'false',
+      'aria-label': 'Repository folder'
+    })
+    const change = h('button', { class: 'btn small', text: 'Change folder' })
+    change.addEventListener('click', async () => {
+      const next = input.value.trim().replace(/\/+$/, '')
+      if (!next || next === S.repo) return
+      if (changes().length) {
+        toast('Save or discard your changes first.')
+        return
+      }
+      change.disabled = true
+      try {
+        if (!(await S.desktop.fs.exists(`${next}/${P.config}`))) {
+          toast("There's no content-flow/config.json in that folder.")
+          return
+        }
+        S.repo = next
+        store.set('cfd.repo', next)
+        S.mtimes = {}
+        S.draftConfig = null
+        await syncDesktop()
+        render()
+        toast(`Reading the flow from ${shortPath(next)}`)
+      } catch (e) {
+        toast(e.message)
+      } finally {
+        change.disabled = false
+      }
+    })
+    return h(
+      'section',
+      { class: 'panel' },
+      h('h2', { text: 'Repository folder' }),
+      h('p', {
+        class: 'muted',
+        text: 'Use the folder where the scheduled runs work. What it holds is also what the phone and the web show.'
+      }),
+      input,
+      h('div', { class: 'links' }, change)
+    )
+  }
   function viewConnect(reason) {
     const input = h('input', {
       id: 'repo-path',

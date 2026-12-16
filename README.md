@@ -1,5 +1,7 @@
 # Self-Healing Autopilot SEO Blog: an AI SEO blog writer for Claude Code
 
+[![skills.sh](https://skills.sh/b/zentesimal/automatic-seo-marketing-AI)](https://skills.sh/zentesimal/automatic-seo-marketing-AI)
+
 **Open-source Claude Code skills that run your company blog: they find what your buyers search for, write and review the posts, publish them as Markdown files or to Sanity, and keep what's already published up to date.** Start with one post in a few minutes; turn on the daily run when you trust it. You decide how much it asks you: at every step, at a few checkpoints, or nothing at all.
 
 Built and used in production by [Zentesimal](https://zentesimal.com/?utm_source=github&utm_medium=oss&utm_campaign=self-healing-autopilot-seo-blog), AI agents for customer support. We run our own blog with it. Free and MIT-licensed.
@@ -15,6 +17,12 @@ Built and used in production by [Zentesimal](https://zentesimal.com/?utm_source=
    ```
    /plugin marketplace add zentesimal/automatic-seo-marketing-AI
    /plugin install self-healing-autopilot-seo-blog@self-healing-autopilot-seo-blog
+   ```
+
+   Or with the [skills CLI](https://skills.sh/docs):
+
+   ```bash
+   npx skills add zentesimal/automatic-seo-marketing-AI
    ```
 
    Or clone this repo and run `claude --plugin-dir <path-to-the-clone>`.
